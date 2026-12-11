@@ -10,19 +10,19 @@
             "media_type": "Radio Broadcast",
             "medium": "audio record",
             "content_and_metadata": "yes",
-            "copyright_status": "Protected Domain: In copyright",
+            "copyright_status": "Public Domain",
             "explore_req_status": "No restriction (all registered users allowed)",
-            "get_transcript_req_status": "Only Archive members",
-            "get_facsimile_req_status": "Only Archive members",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
             "allowed_use_archive_only": "Personal, Research and Educational",
             "content_bitmaps": {
-                "explore": "0100000000000000000000000000000000000000000000000000000000000000",
-                "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
-                "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1946-1947) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1946-1947) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1946-1947) - Personal, Research and Educational use"
+            "rights_statement_explore": "Public Domain (1946-1947)",
+            "rights_statement_get_tr": "Public Domain (1946-1947)",
+            "rights_statement_get_img": "Public Domain (1946-1947)"
         }
     },
     "mag_eco": {
@@ -154,12 +154,36 @@
         }
     },
     "j_midi": {
-        "1940-1999": {
+        "1940-1955": {
             "radio_channel": "La Premi\u00e8re / Premier programme",
             "rights_holder_id": "RTS",
             "title_alias": "j_midi",
             "full_title": "Journal de midi",
             "start_year": 1940,
+            "end_year": 1955,
+            "media_type": "Radio Broadcast",
+            "medium": "audio record",
+            "content_and_metadata": "yes",
+            "copyright_status": "Public Domain",
+            "explore_req_status": "No restriction (all registered users allowed)",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
+            "allowed_use_archive_only": "Personal, Research and Educational",
+            "content_bitmaps": {
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "rights_statement_explore": "Public Domain (1940-1955)",
+            "rights_statement_get_tr": "Public Domain (1940-1955)",
+            "rights_statement_get_img": "Public Domain (1940-1955)"
+        },
+        "1956-1999": {
+            "radio_channel": "La Premi\u00e8re / Premier programme",
+            "rights_holder_id": "RTS",
+            "title_alias": "j_midi",
+            "full_title": "Journal de midi",
+            "start_year": 1956,
             "end_year": 1999,
             "media_type": "Radio Broadcast",
             "medium": "audio record",
@@ -174,9 +198,9 @@
                 "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
                 "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1940-1999) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1940-1999) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1940-1999) - Personal, Research and Educational use"
+            "rights_statement_explore": "Protected (1956-1999) - Personal, Research and Educational use",
+            "rights_statement_get_tr": "Protected (1956-1999) - Personal, Research and Educational use",
+            "rights_statement_get_img": "Protected (1956-1999) - Personal, Research and Educational use"
         },
         "2011-2011": {
             "radio_channel": "La Premi\u00e8re / Premier programme",
@@ -386,12 +410,36 @@
         }
     },
     "forum_lau": {
-        "1946-1961": {
+        "1946-1955": {
             "radio_channel": "Premier programme",
             "rights_holder_id": "RTS",
             "title_alias": "forum_lau",
             "full_title": "Forum de Radio-Lausanne",
             "start_year": 1946,
+            "end_year": 1955,
+            "media_type": "Radio Broadcast",
+            "medium": "audio record",
+            "content_and_metadata": "yes",
+            "copyright_status": "Public Domain",
+            "explore_req_status": "No restriction (all registered users allowed)",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
+            "allowed_use_archive_only": "Personal, Research and Educational",
+            "content_bitmaps": {
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "rights_statement_explore": "Public Domain (1946-1955)",
+            "rights_statement_get_tr": "Public Domain (1946-1955)",
+            "rights_statement_get_img": "Public Domain (1946-1955)"
+        },
+        "1956-1961": {
+            "radio_channel": "Premier programme",
+            "rights_holder_id": "RTS",
+            "title_alias": "forum_lau",
+            "full_title": "Forum de Radio-Lausanne",
+            "start_year": 1956,
             "end_year": 1961,
             "media_type": "Radio Broadcast",
             "medium": "audio record",
@@ -406,9 +454,9 @@
                 "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
                 "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1946-1961) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1946-1961) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1946-1961) - Personal, Research and Educational use"
+            "rights_statement_explore": "Protected (1956-1961) - Personal, Research and Educational use",
+            "rights_statement_get_tr": "Protected (1956-1961) - Personal, Research and Educational use",
+            "rights_statement_get_img": "Protected (1956-1961) - Personal, Research and Educational use"
         }
     },
     "geneve_info": {
@@ -516,12 +564,36 @@
         }
     },
     "miroir_monde": {
-        "1939-1987": {
+        "1939-1955": {
             "radio_channel": "Radio Sottens / Premier programme",
             "rights_holder_id": "RTS",
             "title_alias": "miroir_monde",
             "full_title": "Miroir du monde",
             "start_year": 1939,
+            "end_year": 1955,
+            "media_type": "Radio Broadcast",
+            "medium": "audio record",
+            "content_and_metadata": "yes",
+            "copyright_status": "Public Domain",
+            "explore_req_status": "No restriction (all registered users allowed)",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
+            "allowed_use_archive_only": "Personal, Research and Educational",
+            "content_bitmaps": {
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "rights_statement_explore": "Public Domain (1939-1955)",
+            "rights_statement_get_tr": "Public Domain (1939-1955)",
+            "rights_statement_get_img": "Public Domain (1939-1955)"
+        },
+        "1956-1987": {
+            "radio_channel": "Radio Sottens / Premier programme",
+            "rights_holder_id": "RTS",
+            "title_alias": "miroir_monde",
+            "full_title": "Miroir du monde",
+            "start_year": 1956,
             "end_year": 1987,
             "media_type": "Radio Broadcast",
             "medium": "audio record",
@@ -536,18 +608,42 @@
                 "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
                 "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1939-1987) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1939-1987) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1939-1987) - Personal, Research and Educational use"
+            "rights_statement_explore": "Protected (1956-1987) - Personal, Research and Educational use",
+            "rights_statement_get_tr": "Protected (1956-1987) - Personal, Research and Educational use",
+            "rights_statement_get_img": "Protected (1956-1987) - Personal, Research and Educational use"
         }
     },
     "inst_monde": {
-        "1951-1958": {
+        "1951-1955": {
             "radio_channel": "Premier programme",
             "rights_holder_id": "RTS",
             "title_alias": "inst_monde",
             "full_title": "Instants du monde",
             "start_year": 1951,
+            "end_year": 1955,
+            "media_type": "Radio Broadcast",
+            "medium": "audio record",
+            "content_and_metadata": "yes",
+            "copyright_status": "Public Domain",
+            "explore_req_status": "No restriction (all registered users allowed)",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
+            "allowed_use_archive_only": "Personal, Research and Educational",
+            "content_bitmaps": {
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "rights_statement_explore": "Public Domain (1951-1955)",
+            "rights_statement_get_tr": "Public Domain (1951-1955)",
+            "rights_statement_get_img": "Public Domain (1951-1955)"
+        },
+        "1956-1958": {
+            "radio_channel": "Premier programme",
+            "rights_holder_id": "RTS",
+            "title_alias": "inst_monde",
+            "full_title": "Instants du monde",
+            "start_year": 1956,
             "end_year": 1958,
             "media_type": "Radio Broadcast",
             "medium": "audio record",
@@ -562,18 +658,42 @@
                 "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
                 "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1951-1958) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1951-1958) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1951-1958) - Personal, Research and Educational use"
+            "rights_statement_explore": "Protected (1956-1958) - Personal, Research and Educational use",
+            "rights_statement_get_tr": "Protected (1956-1958) - Personal, Research and Educational use",
+            "rights_statement_get_img": "Protected (1956-1958) - Personal, Research and Educational use"
         }
     },
     "miroir_temps": {
-        "1949-1963": {
+        "1949-1955": {
             "radio_channel": "Premier programme",
             "rights_holder_id": "RTS",
             "title_alias": "miroir_temps",
             "full_title": "Miroir du temps",
             "start_year": 1949,
+            "end_year": 1955,
+            "media_type": "Radio Broadcast",
+            "medium": "audio record",
+            "content_and_metadata": "yes",
+            "copyright_status": "Public Domain",
+            "explore_req_status": "No restriction (all registered users allowed)",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
+            "allowed_use_archive_only": "Personal, Research and Educational",
+            "content_bitmaps": {
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "rights_statement_explore": "Public Domain (1949-1955)",
+            "rights_statement_get_tr": "Public Domain (1949-1955)",
+            "rights_statement_get_img": "Public Domain (1949-1955)"
+        },
+        "1956-1963": {
+            "radio_channel": "Premier programme",
+            "rights_holder_id": "RTS",
+            "title_alias": "miroir_temps",
+            "full_title": "Miroir du temps",
+            "start_year": 1956,
             "end_year": 1963,
             "media_type": "Radio Broadcast",
             "medium": "audio record",
@@ -588,18 +708,42 @@
                 "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
                 "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1949-1963) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1949-1963) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1949-1963) - Personal, Research and Educational use"
+            "rights_statement_explore": "Protected (1956-1963) - Personal, Research and Educational use",
+            "rights_statement_get_tr": "Protected (1956-1963) - Personal, Research and Educational use",
+            "rights_statement_get_img": "Protected (1956-1963) - Personal, Research and Educational use"
         }
     },
     "paris_parle": {
-        "1951-1961": {
+        "1951-1955": {
             "radio_channel": "Radio Sottens",
             "rights_holder_id": "RTS",
             "title_alias": "paris_parle",
             "full_title": "Paris vous parle",
             "start_year": 1951,
+            "end_year": 1955,
+            "media_type": "Radio Broadcast",
+            "medium": "audio record",
+            "content_and_metadata": "yes",
+            "copyright_status": "Public Domain",
+            "explore_req_status": "No restriction (all registered users allowed)",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
+            "allowed_use_archive_only": "Personal, Research and Educational",
+            "content_bitmaps": {
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
+            },
+            "rights_statement_explore": "Public Domain (1951-1955)",
+            "rights_statement_get_tr": "Public Domain (1951-1955)",
+            "rights_statement_get_img": "Public Domain (1951-1955)"
+        },
+        "1956-1961": {
+            "radio_channel": "Radio Sottens",
+            "rights_holder_id": "RTS",
+            "title_alias": "paris_parle",
+            "full_title": "Paris vous parle",
+            "start_year": 1956,
             "end_year": 1961,
             "media_type": "Radio Broadcast",
             "medium": "audio record",
@@ -614,9 +758,9 @@
                 "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
                 "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1951-1961) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1951-1961) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1951-1961) - Personal, Research and Educational use"
+            "rights_statement_explore": "Protected (1956-1961) - Personal, Research and Educational use",
+            "rights_statement_get_tr": "Protected (1956-1961) - Personal, Research and Educational use",
+            "rights_statement_get_img": "Protected (1956-1961) - Personal, Research and Educational use"
         }
     },
     "vie_monde": {
@@ -656,19 +800,19 @@
             "media_type": "Radio Broadcast",
             "medium": "audio record",
             "content_and_metadata": "yes",
-            "copyright_status": "Protected Domain: In copyright",
+            "copyright_status": "Public Domain",
             "explore_req_status": "No restriction (all registered users allowed)",
-            "get_transcript_req_status": "Only Archive members",
-            "get_facsimile_req_status": "Only Archive members",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
             "allowed_use_archive_only": "Personal, Research and Educational",
             "content_bitmaps": {
-                "explore": "0100000000000000000000000000000000000000000000000000000000000000",
-                "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
-                "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1946-1954) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1946-1954) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1946-1954) - Personal, Research and Educational use"
+            "rights_statement_explore": "Public Domain (1946-1954)",
+            "rights_statement_get_tr": "Public Domain (1946-1954)",
+            "rights_statement_get_img": "Public Domain (1946-1954)"
         }
     },
     "nu_parle": {
@@ -682,19 +826,19 @@
             "media_type": "Radio Broadcast",
             "medium": "audio record",
             "content_and_metadata": "yes",
-            "copyright_status": "Protected Domain: In copyright",
+            "copyright_status": "Public Domain",
             "explore_req_status": "No restriction (all registered users allowed)",
-            "get_transcript_req_status": "Only Archive members",
-            "get_facsimile_req_status": "Only Archive members",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
             "allowed_use_archive_only": "Personal, Research and Educational",
             "content_bitmaps": {
-                "explore": "0100000000000000000000000000000000000000000000000000000000000000",
-                "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
-                "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1951-1951) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1951-1951) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1951-1951) - Personal, Research and Educational use"
+            "rights_statement_explore": "Public Domain (1951-1951)",
+            "rights_statement_get_tr": "Public Domain (1951-1951)",
+            "rights_statement_get_img": "Public Domain (1951-1951)"
         }
     },
     "chron_unesco": {
@@ -708,19 +852,19 @@
             "media_type": "Radio Broadcast",
             "medium": "audio record",
             "content_and_metadata": "yes",
-            "copyright_status": "Protected Domain: In copyright",
+            "copyright_status": "Public Domain",
             "explore_req_status": "No restriction (all registered users allowed)",
-            "get_transcript_req_status": "Only Archive members",
-            "get_facsimile_req_status": "Only Archive members",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
             "allowed_use_archive_only": "Personal, Research and Educational",
             "content_bitmaps": {
-                "explore": "0100000000000000000000000000000000000000000000000000000000000000",
-                "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
-                "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1952-1952) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1952-1952) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1952-1952) - Personal, Research and Educational use"
+            "rights_statement_explore": "Public Domain (1952-1952)",
+            "rights_statement_get_tr": "Public Domain (1952-1952)",
+            "rights_statement_get_img": "Public Domain (1952-1952)"
         }
     },
     "monde_sem": {
@@ -1020,19 +1164,19 @@
             "media_type": "Radio Broadcast",
             "medium": "audio record",
             "content_and_metadata": "yes",
-            "copyright_status": "Protected Domain: In copyright",
+            "copyright_status": "Public Domain",
             "explore_req_status": "No restriction (all registered users allowed)",
-            "get_transcript_req_status": "Only Archive members",
-            "get_facsimile_req_status": "Only Archive members",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
             "allowed_use_archive_only": "Personal, Research and Educational",
             "content_bitmaps": {
-                "explore": "0100000000000000000000000000000000000000000000000000000000000000",
-                "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
-                "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1939-1946) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1939-1946) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1939-1946) - Personal, Research and Educational use"
+            "rights_statement_explore": "Public Domain (1939-1946)",
+            "rights_statement_get_tr": "Public Domain (1939-1946)",
+            "rights_statement_get_img": "Public Domain (1939-1946)"
         }
     },
     "dos_sci": {
@@ -1176,19 +1320,19 @@
             "media_type": "Radio Broadcast",
             "medium": "audio record",
             "content_and_metadata": "yes",
-            "copyright_status": "Protected Domain: In copyright",
+            "copyright_status": "Public Domain",
             "explore_req_status": "No restriction (all registered users allowed)",
-            "get_transcript_req_status": "Only Archive members",
-            "get_facsimile_req_status": "Only Archive members",
+            "get_transcript_req_status": "No restriction (all registered users allowed)",
+            "get_facsimile_req_status": "No restriction (all registered users allowed)",
             "allowed_use_archive_only": "Personal, Research and Educational",
             "content_bitmaps": {
-                "explore": "0100000000000000000000000000000000000000000000000000000000000000",
-                "get_tr": "0000000000000000010000000000000000000000000000000000000000000000",
-                "get_img": "0000000000000000010000000000000000000000000000000000000000000000"
+                "explore": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_tr": "1000000000000000000000000000000000000000000000000000000000000000",
+                "get_img": "1000000000000000000000000000000000000000000000000000000000000000"
             },
-            "rights_statement_explore": "Protected (1953-1955) - Personal, Research and Educational use",
-            "rights_statement_get_tr": "Protected (1953-1955) - Personal, Research and Educational use",
-            "rights_statement_get_img": "Protected (1953-1955) - Personal, Research and Educational use"
+            "rights_statement_explore": "Public Domain (1953-1955)",
+            "rights_statement_get_tr": "Public Domain (1953-1955)",
+            "rights_statement_get_img": "Public Domain (1953-1955)"
         }
     },
     "mem_ondes": {
