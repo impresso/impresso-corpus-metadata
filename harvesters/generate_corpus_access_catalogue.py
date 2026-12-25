@@ -1,13 +1,16 @@
-"""Script to combine all the institution-specific access-rights masterfiles into one Corpus Access Catalogue."""
+"""Build complete and release-specific catalogues from access rights masterfiles."""
 
-import os
-import json
+import argparse
 import copy
-import fire
-from harvesters.utils import transform_value, BITMAP_KEYS
+import hashlib
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+from harvesters.utils import BITMAP_KEYS, transform_value
 
 MASTER_AR_DIR = "data/access_rights_masterfiles"
-AR_FILES_TO_EXCLUDE = ["debug", "catalogue", "institutions", "bitmap"]
 
 CATALOGUE_RULES = {
     "rights_holder_id": {"rename_key_to": "data_partner_institution"},
@@ -48,28 +51,11 @@ RIGHTS_AR_KEYS = {
 }
 
 
-def list_ar_masterfiles(ar_dir: str, to_exclude: list[str] = AR_FILES_TO_EXCLUDE) -> dict[str, str]:
-    ar_master_files = {}
-    for ar_master_file in os.listdir(ar_dir):
-        if all(word not in ar_master_file for word in to_exclude):
-            partner = ar_master_file.split(".")[1]
-            ar_master_files[partner] = os.path.join(ar_dir, ar_master_file)
-
-    print(f"Found access rights masterfiles: {ar_master_files}")
-    return ar_master_files
-
-
 def min_plan_from_rest(
     action_key: str, ar_dict: dict[str, str], req_status_ar_key: str, rights_ar_key: str
 ) -> str:
     # define the minimum user plan for a given action
     # based on the required status and rights statement
-    print(
-        f"Defining the minimum user plan for an action based on required status and rights:"
-        f"  action_key: {action_key}, \n"
-        f"  req_status_ar_key: {req_status_ar_key},\n"
-        f"  ar_dict[req_status_ar_key]: {ar_dict[req_status_ar_key]}"
-    )
     match ar_dict[req_status_ar_key]:
         case "No restriction (all registered users allowed)":
             if "Public Domain" in ar_dict[rights_ar_key] and action_key == "explore":
@@ -163,51 +149,123 @@ def remap_keys_and_values(
     return catalogue_entry
 
 
-def to_catalogue_entry(access_rights: dict[str, dict]) -> tuple[list, dict]:
-    catalogue = {}
-    catalogue_list = []
-    for title, period_dict in access_rights.items():
-        print(f"\n{title}:")
-        catalogue[title] = {}
-        for period, ar_dict in period_dict.items():
-            print(f"- {period}:")
-            catalogue[title][period] = remap_keys_and_values(ar_dict)
-            catalogue_list.append(catalogue[title][period])
-            print(f"ar_dict: {ar_dict} \ncatalogue: {catalogue[title][period]}")
+def load_indexed_title_years(manifest: dict) -> dict[str, set[int]]:
+    """Read Solr year records and check their totals against the release summary."""
+    indexed = {}
+    items = 0
+    for media in manifest["media_list"]:
+        title = media["media_title"]
+        if not title or title in indexed:
+            raise ValueError(f"Invalid or duplicate media title: {title!r}")
+        years = set()
+        for stat in media["media_statistics"]:
+            if stat["stage"] != "solr-text-ingestion" or stat["granularity"] != "year":
+                continue
+            alias, _, year = stat["element"].rpartition("-")
+            if alias != title or not re.fullmatch(r"[0-9]{4}", year):
+                raise ValueError(f"Invalid year record for {title}: {stat['element']}")
+            if int(year) in years:
+                raise ValueError(f"Duplicate title-year: {stat['element']}")
+            count = stat["media_stats"]["content_items_out"]
+            if count <= 0:
+                raise ValueError(f"Empty indexed year: {stat['element']}")
+            items += count
+            years.add(int(year))
+        if not years:
+            raise ValueError(f"No indexed years for {title}")
+        indexed[title] = years
 
-    return catalogue_list, catalogue
+    summaries = [
+        s["media_stats"] for s in manifest["overall_statistics"]
+        if s["stage"] == "solr-text-ingestion" and s["granularity"] == "corpus"
+    ]
+    if not indexed or len(summaries) != 1:
+        raise ValueError("Expected indexed titles and one Solr corpus summary")
+    if len(indexed) != summaries[0]["titles"] or items != summaries[0]["content_items_out"]:
+        raise ValueError("Indexed title or item totals disagree with the Solr summary")
+    return indexed
 
 
-def main(ar_dir_path: str = MASTER_AR_DIR):
-    """Based on the access right information fetched from the Gsheets, create the
-    access rights masterfile for a given institution; where each period associated
-    with a specific copyright domain has its own content bitmaps and human-readable
-    statement to be displayed on the interface.
-    """
-    print(f"access rights masterfiles dir path: {ar_dir_path}")
+def validate_catalogue_coverage(indexed: dict[str, set[int]], coverage: Counter) -> None:
+    """Each indexed title-year must have exactly one applicable rights period."""
+    errors = []
+    for title, years in indexed.items():
+        for year in sorted(years):
+            count = coverage[title, year]
+            if count != 1:
+                errors.append(f"{title}-{year} ({count} matching periods)")
+    if errors:
+        raise ValueError(f"Invalid coverage for {len(errors)} title-years: " + ", ".join(errors[:10]))
 
-    ar_master_files = list_ar_masterfiles(ar_dir_path)
 
-    access_rights_contents = {}
+def filter_catalogue_by_manifest(
+    catalogue: list[dict], indexed: dict[str, set[int]]
+) -> tuple[list[dict], int]:
+    """Trim each rights period to its first and last indexed years, retaining gaps."""
+    filtered = []
+    coverage = Counter()
+    adjusted = 0
+    for entry in catalogue:
+        title = entry["media_alias"]
+        if title not in indexed:
+            continue
+        start, end = map(int, entry["time_period"].split("-"))
+        if start > end:
+            raise ValueError(f"Reversed period for {title}: {entry['time_period']}")
+        years = [year for year in indexed[title] if start <= year <= end]
+        if not years:
+            continue
+        coverage.update((title, year) for year in years)
+        period = f"{min(years)}-{max(years)}"
+        if period != entry["time_period"]:
+            adjusted += 1
+        filtered.append({**entry, "time_period": period})
+
+    validate_catalogue_coverage(indexed, coverage)
+    return filtered, adjusted
+
+
+def main(manifest_path: str, ar_dir_path: str = MASTER_AR_DIR) -> None:
+    directory = Path(ar_dir_path)
+    raw_manifest = Path(manifest_path).read_bytes()
+    manifest = json.loads(raw_manifest)
+    indexed = load_indexed_title_years(manifest)
     full_catalogue = []
-    for partner, file_path in ar_master_files.items():
-        print(f"\n\n___________{partner.upper()}_________:")
-        with open(file_path, "r", encoding="utf-8") as file:
-            fetched_ar = json.load(file)
+    hashes = {}
+    for path in sorted(directory.glob("access_rights.*.json")):
+        if not re.fullmatch(r"access_rights\.[\w-]+\.json", path.name):
+            continue
+        raw = path.read_bytes()
+        hashes[path.name] = hashlib.sha256(raw).hexdigest()
+        for periods in json.loads(raw).values():
+            full_catalogue.extend(remap_keys_and_values(row) for row in periods.values())
 
-        tranformed_ar_list, tranformed_ar = to_catalogue_entry(fetched_ar)
-
-        access_rights_contents[partner.upper()] = tranformed_ar
-        full_catalogue.extend(tranformed_ar_list)
-
-    catalogue_path = os.path.join(ar_dir_path, "corpus_access_catalogue.json")
-
-    msg = f"Writing the generated corpus access catalogue to disk: {catalogue_path}"
-    print(msg)
-
-    with open(catalogue_path, "w", encoding="utf-8") as fout:
-        json.dump(full_catalogue, fout, indent=4)
+    published, adjusted = filter_catalogue_by_manifest(full_catalogue, indexed)
+    titles = {row["media_alias"] for row in full_catalogue}
+    report = {
+        "manifest_version": manifest["mft_version"],
+        "manifest_sha256": hashlib.sha256(raw_manifest).hexdigest(),
+        "masterfile_sha256": hashes,
+        "full_titles": len(titles),
+        "excluded_titles": len(titles - indexed.keys()),
+        "published_titles": len(indexed),
+        "full_periods": len(full_catalogue),
+        "published_periods": len(published),
+        "adjusted_periods": adjusted,
+        "validated_title_years": sum(map(len, indexed.values())),
+    }
+    # Validate both inputs before replacing any catalogue. Write the public file last.
+    for name, content in [
+        ("corpus_access_catalogue_full.json", full_catalogue),
+        ("corpus_access_catalogue_report.json", report),
+        ("corpus_access_catalogue.json", published),
+    ]:
+        (directory / name).write_text(json.dumps(content, indent=4), encoding="utf-8")
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
-    fire.Fire(main)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest_path", required=True, help="Solr text ingestion manifest")
+    parser.add_argument("--ar_dir_path", default=MASTER_AR_DIR)
+    main(**vars(parser.parse_args()))

@@ -210,19 +210,48 @@ make sync-solr-access-rights
 
 #### Access rights aggregator
 
-The script `harvesters/generate_corpus_access_catalogue.py` compiles all the provider-specific access rights masterfiles into one complete catalogue documenting explicitely for each media title and period associated to specific access rights:
-- The media and medium
-- The period for which the copyrights and access rights specifications apply
-- The copyright status 
-- The permitted use in terms of Personal, Educational and Reseach
-- The minimum user plan required for each of the three base actions on the data which the Impresso App and API offer.
+Generate the catalogues **after indexing**, using the access rights masterfiles
+used for that release and the corresponding Solr text ingestion manifest.
+The masterfiles determine permissions. The manifest determines which titles
+and years appear in the published catalogue. It cannot verify permissions in
+the live index. If the masterfiles have changed since indexing, compare them
+with the indexing inputs before publishing.
 
-To generate this catalogue:
+From the repository root, run the following command with Python 3.12 or later.
+It uses only local files and the Python standard library.
+
 ```bash
 make corpus-access-catalogue
-# OR
-python harvesters/generate_corpus_access_catalogue.py
 ```
+
+The Makefile selects `data/manifests/solr-text-ingestion_v2-0-0.json`.
+For a new release, update the default or supply a local file explicitly.
+
+```bash
+make corpus-access-catalogue solr_manifest=/path/to/solr-text-ingestion.json
+```
+
+Review manifest provenance fields for internal infrastructure details before
+committing a manifest. The generator only needs `mft_version`, `media_list`
+and `overall_statistics`.
+
+The generator reads `access_rights.<partner>.json` in
+`data/access_rights_masterfiles/`, ignoring backups and previous outputs.
+It writes three files in the same directory.
+
+- `corpus_access_catalogue_full.json` retains all rights periods, including
+  titles awaiting indexing.
+- `corpus_access_catalogue.json` is the Datalab and Web App input. It retains
+  periods containing indexed years and trims each to the first and last such
+  year. Ranges may contain gaps. Each row keeps its copyright status, permitted
+  use and minimum plans for exploration, transcripts and facsimiles.
+- `corpus_access_catalogue_report.json` records input SHA-256 checksums, manifest
+  version, title counts, period counts and validated title-years.
+
+The generator checks Solr title and item totals and requires exactly one rights
+period per indexed title-year. Invalid coverage stops generation before any
+output is replaced. Review the report and catalogue changes before refreshing
+the Datalab copy with `npm run update-datasets` in `impresso-datalab`.
 
 ### Corpus and Enrichment Release Card Generation
 
