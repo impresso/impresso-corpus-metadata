@@ -187,6 +187,10 @@ Two processes are required:
 2. **Converting to Masterfile JSON**  
    The script `harvesters/access_rights_masterfile.py` processes the resulting JSON, converting it into the corresponding **access-rights masterfile JSON** for the institution. This includes adding **content bitmaps** and **access rights statements**. The final JSON files is in the directory `data/access_rights_master_files`. The output files follow the naming convention: `access_rights.[institution].json`. The mapping of bitmap keys to institution is described in this [spreadsheet](https://docs.google.com/spreadsheets/d/1_lyhWptAMU_9UQ8a3UPLORIULSrN5N838G9xdosg_9A/edit?pli=1&gid=0#gid=0) and reported at the top of the `access_rights_masterfile.py`(the latter is used in this code).
 
+For public-domain material, the generator evaluates exploration, transcript export and illustration export separately. A blank or unrestricted requirement keeps the public bit for that action. An explicit restriction takes precedence. For example, BnF public-domain newspapers allow guest exploration and require Academic User access for both exports. Account requirements for export still apply separately.
+
+After changing a masterfile, coordinate the indexing update and verify the deployed permissions. Regenerating the catalogue alone does not update Solr.
+
 Predefined `Makefile` targets for each institution allow to run both scripts sequentially:
 
 ```bash

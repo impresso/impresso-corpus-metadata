@@ -82,6 +82,8 @@ def allowed_status_to_bitmap(
         case "To be defined":
             # start of bitmap: '0000'
             indices_to_set = []
+        case _:
+            raise ValueError(f"Unknown access requirement: {allowed_status!r}")
 
     # set all selected indices to 1 (there can be 0, 1 or 2)
     for idx in indices_to_set:
@@ -126,17 +128,9 @@ def entry_to_bitmaps(
 ) -> dict[str, bytes] | dict[str, str]:
     """Construct the content bitmaps for an access right entry from the gsheet.
 
-    Each media title and period will be assigned 3 bitmpas corresponding to the
-    three possible actions on the content: explore, get-transcript, get-facsimile.
-
-    Based on the content's copyright status and the institution's allowed accesses/uses,
-    the bitmaps are created.
-    In the cases where the `copyright_status` is "Public Domain", "Protected Domain:
-    Copyright undetermined", "Protected Domain: In copyright - Unknown rightsholder",
-    "Protected Domain: In copyright - EU Orphean" or "Protected Domain: No Known
-    Copyright", all actions are allowed for personal, educational and research uses,
-    and registered users. When the copyright status is "Protected Domain: In copyright",
-    the insitutions is free to restrict which users or uses are permitted on the data.
+    Evaluate exploration, transcript export and illustration export separately.
+    Public-domain actions default to the public bit when their requirement is
+    blank or unrestricted. Explicit restrictions still apply to that action.
 
     Args:
         ar_entry (dict[str, Any]): Access right entry from the google sheets.
@@ -146,15 +140,19 @@ def entry_to_bitmaps(
             string (True) or bytes (False). Defaults to True.
 
     Returns:
-        dict[str, bytes] | dict[str, str]: _description_
+        One 64-bit permission bitmap per action, as strings or bytes.
     """
     no_restr_ar = "No restriction (all registered users allowed)"
     bitmaps = {"explore": ["0"] * 64, "get_tr": ["0"] * 64, "get_img": ["0"] * 64}
-    # if the title is public domain, only the first bit should be set to 1
     if "Public Domain" in ar_entry["copyright_status"]:
-        for bm in bitmaps.values():
-            bm[0] = "1"
-    # if it's not public, each bitmap changes based on the various columns
+        for bm_key, ar_key in action_columns.items():
+            status = ar_entry[ar_key]
+            if status in ("", no_restr_ar):
+                bitmaps[bm_key][0] = "1"
+            else:
+                bitmaps[bm_key] = allowed_status_to_bitmap(
+                    status, bitmaps[bm_key], bitmap_keys.index(ar_entry["rights_holder_id"])
+                )
     else:
         # undetermined, unknown or orphan copyright don't have restrictions
         if ar_entry["copyright_status"] not in [
