@@ -244,9 +244,29 @@ It writes three files in the same directory.
 - `corpus_access_catalogue.json` is the Datalab and Web App input. It retains
   periods containing indexed years and trims each to the first and last such
   year. Ranges may contain gaps. Each row keeps its copyright status, permitted
-  use and minimum plans for exploration, transcripts and facsimiles.
+  use and minimum plans for exploration, transcript export and illustration export.
 - `corpus_access_catalogue_report.json` records input SHA-256 checksums, manifest
   version, title counts, period counts and validated title-years.
+
+Both catalogues preserve the following masterfile fields for access indicators.
+
+- `rights_holder_id` identifies the archive whose membership applies. For example,
+  ArcInfo is the rights holder for L’Express while SNL is the data partner.
+  In this case `additional_bitmap_index` identifies ArcInfo and `partner_bitmap_index` identifies SNL.
+- `explore_req_status`, `get_transcript_req_status` and `get_facsimile_req_status`
+  describe the three actions. Use these requirements to display membership
+  conditions that the legacy minimum plan fields cannot express.
+- `content_bitmaps` contains `explore`, `get_tr` and `get_img` as 64-character
+  binary strings. Position zero is the leftmost character. Compare each action
+  with the account permissions for display only. Exports still require sign-in.
+  Radio records retain `radio_channel` when supplied and the original `get_img`
+  value even though illustration export is inapplicable.
+
+Generation stops before writing if a bitmap is missing, malformed or inconsistent
+with its declared requirement. For public-domain material, blank or unrestricted
+actions use the public bit. Explicit restrictions still apply independently.
+For example, BnF public-domain newspapers require academic access for both exports.
+Use the corrected BnF masterfile when regenerating these catalogues.
 
 The generator checks Solr title and item totals and requires exactly one rights
 period per indexed title-year. Invalid coverage stops generation before any
