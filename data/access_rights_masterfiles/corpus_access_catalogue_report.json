@@ -1,0 +1,23 @@
+{
+    "manifest_version": "v2.0.0",
+    "manifest_sha256": "379a10422b593e7b346d411c64bab4ac24d82dc71d411f9010b0c23129b2d383",
+    "masterfile_sha256": {
+        "access_rights.bcul.json": "9c8d3a83930c2a5aca7c41be84c11a13b62d8ca974da72af624989481bee437b",
+        "access_rights.bl.json": "77f4935660a37b945450b13366dcbc00848133901415fc0180ab1cc6ff457eb1",
+        "access_rights.bnf.json": "b6204d35cf1250096109963ba407e5258723a3e4b462987344070fd09e15461a",
+        "access_rights.bnl.json": "14610cc66e558ef4704888790f0491a5449c7be2ecfffb02106328adcf400d36",
+        "access_rights.ina.json": "7995061673b018d63b5747b40cbbc9c3d0cdd8030a7c96788d598a4798f0f416",
+        "access_rights.rts.json": "c1ba837f340bbc11826d8fa35b21f553225d0bdac7a1d0bc3eb3ed86df053997",
+        "access_rights.snl.json": "214052f48c6034e2db3d256d8fe8c5f5b34742cb0caf8be5aac71d385d9e3d01",
+        "access_rights.sub.json": "84816b56cfaab1107c75f4486c05555cbe44be1d58dd2d84e0c340eb757cb4bc",
+        "access_rights.swa_fedgaz_nzz.json": "11a8358c7ec5ca0f36a4395452be5439a1cb39fe1794f53e6bee0fbc4a2da6dc",
+        "access_rights.swissinfo.json": "2dc00ab0f30a9359acdb00f8c5e32b08e76dca9ff06eb4e3f7eb19b68449064c"
+    },
+    "full_titles": 816,
+    "excluded_titles": 63,
+    "published_titles": 753,
+    "full_periods": 896,
+    "published_periods": 800,
+    "adjusted_periods": 48,
+    "validated_title_years": 10464
+}

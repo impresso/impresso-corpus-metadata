@@ -3,6 +3,7 @@ db_data_dir = ../impresso-master-db/impresso_db/data
 solr_ar_dir = ../impresso-pyindexing/impresso_solr/access_rights
 data_release_dir = ../release_prep/impresso-data-release
 data_dir = data
+solr_manifest ?= $(data_dir)/manifests/solr-text-ingestion_v2-0-0.json
 metadata_file_prefix = gsheet_metadata
 access_rights_file_prefix = gsheet_access_rights
 metadata_gsheet_id = 1jkW6cuINgT7SpuvJE7jVW4lpWiCypVuFiQOhuDZ_o1E
@@ -64,7 +65,7 @@ help:
 	@echo "  bcul-access-rights     - Export the access rights for BCUL (22)"
 	@echo "  swa-fedgaz-nzz-access-rights     - Export the access rights for SWA, FedGaz and NZZ (35)"
 	@echo "  swissinfo-access-rights     - Export the access rights for SWISSINFO (40)"
-	@echo "  corpus-access-catalogue	- Generate the Impresso Corpus Access Catalogue from all access rights masterfiles"
+	@echo "  corpus-access-catalogue	- Generate full and release catalogues (override solr_manifest=PATH)"
 	@echo "  corpus-release-card  additional_arg=<[YYYY-MM]>  release_name=<NAME>  - Generare the Impresso Corpus Release Card for a given version"
 	@echo "  help      - Display this help message"
 
@@ -312,8 +313,9 @@ swissinfo-access-rights:
 
 	python harvesters/access_rights_masterfile.py --partner="swissinfo" --data-dir=$(data_dir)
 
+.PHONY: corpus-access-catalogue
 corpus-access-catalogue:
-	python harvesters/generate_corpus_access_catalogue.py
+	python3 -m harvesters.generate_corpus_access_catalogue --manifest_path "$(solr_manifest)"
 
 ### Generating the Impresso Corpus & Enrichments Release Card ###
 corpus-release-card:
