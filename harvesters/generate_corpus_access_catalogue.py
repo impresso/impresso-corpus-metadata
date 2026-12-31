@@ -13,7 +13,6 @@ from harvesters.utils import BITMAP_KEYS, transform_value
 MASTER_AR_DIR = "data/access_rights_masterfiles"
 
 CATALOGUE_RULES = {
-    "rights_holder_id": {"rename_key_to": "data_partner_institution"},
     "title_alias": {"rename_key_to": "media_alias"},
     "full_title": {"rename_key_to": "media_title"},
     "start_year": {"rename_key_to": "time_period"},
@@ -22,11 +21,7 @@ CATALOGUE_RULES = {
     "medium": {"rename_key_to": "source_medium"},
     "content_and_metadata": {"remove_key": ""},
     "copyright_status": {"rename_key_to": "copyright_or_copyright_status"},
-    "explore_req_status": {"remove_key": ""},
-    "get_transcript_req_status": {"remove_key": ""},
-    "get_facsimile_req_status": {"remove_key": ""},
     "allowed_use_archive_only": {"rename_key_to": "permitted_use"},
-    "content_bitmaps": {"remove_key": ""},
     "rights_statement_explore": {"remove_key": ""},
     "rights_statement_get_tr": {"remove_key": ""},
     "rights_statement_get_img": {"remove_key": ""},
@@ -52,7 +47,7 @@ RIGHTS_AR_KEYS = {
 
 
 def min_plan_from_rest(
-    action_key: str, ar_dict: dict[str, str], req_status_ar_key: str, rights_ar_key: str
+    action_key: str, ar_dict: dict, req_status_ar_key: str, rights_ar_key: str
 ) -> str:
     # define the minimum user plan for a given action
     # based on the required status and rights statement
@@ -99,13 +94,42 @@ def min_plan_from_rest(
             return "Not Possible"
 
 
+def validate_content_bitmaps(row: dict) -> None:
+    """Check each action against its declared requirement before publishing."""
+    holder = BITMAP_KEYS.index(row["rights_holder_id"])
+    # Blank or unrestricted public-domain actions use the public bit.
+    default = 0 if row["copyright_status"] == "Public Domain" else 1
+    expected = {
+        "": {default},
+        "No restriction (all registered users allowed)": {default},
+        "Educational users at least": {2},
+        "Academic users at least": {3},
+        "Educational users at least OR Archive members": {2, holder},
+        "Academic users at least OR Archive members": {3, holder},
+        "Only Archive members": {holder},
+        "Forbidden": set(),
+        "To be defined": set(),
+    }
+    bitmaps = row.get("content_bitmaps")
+    for action, field in REQ_STATUS_AR_KEYS.items():
+        label = f"{row['title_alias']} ({row['start_year']}-{row['end_year']}) {action}"
+        bits = bitmaps.get(action) if isinstance(bitmaps, dict) else None
+        if not isinstance(bits, str) or not re.fullmatch(r"[01]{64}", bits):
+            raise ValueError(f"{label}: expected a 64-bit binary string")
+        status = row.get(field)
+        if status not in expected:
+            raise ValueError(f"{label}: unknown requirement {status!r}")
+        if {i for i, bit in enumerate(bits) if bit == "1"} != expected[status]:
+            raise ValueError(f"{label}: bitmap disagrees with {field}={status!r}")
+
+
 def remap_keys_and_values(
-    ar_dict: dict[str, str],
+    ar_dict: dict,
     min_plan_cat_keys: dict[str, str] = MIN_PLAN_CAT_KEYS,
     req_status_ar_keys: dict[str, str] = REQ_STATUS_AR_KEYS,
     rights_ar_keys: dict[str, str] = RIGHTS_AR_KEYS,
-) -> dict[str, str]:
-
+) -> dict:
+    validate_content_bitmaps(ar_dict)
     catalogue_entry = transform_value(copy.deepcopy(ar_dict), CATALOGUE_RULES)
     catalogue_entry["time_period"] = (
         f"{catalogue_entry['time_period']}-{catalogue_entry['end_year']}"
@@ -128,9 +152,9 @@ def remap_keys_and_values(
         else:
             catalogue_entry["permitted_use"] = "Research"
 
-    catalogue_entry["partner_bitmap_index"] = BITMAP_KEYS.index(
-        catalogue_entry["data_partner_institution"]
-    )
+    # Membership follows the rights holder even when SNL supplies the data.
+    catalogue_entry["data_partner_institution"] = ar_dict["rights_holder_id"]
+    catalogue_entry["partner_bitmap_index"] = BITMAP_KEYS.index(ar_dict["rights_holder_id"])
     if catalogue_entry["data_partner_institution"] in [
         "MVS",
         "BCUF",
@@ -141,7 +165,6 @@ def remap_keys_and_values(
         "Unia",
         "BVCF",
     ]:
-        # these are the rights holders but the partner institution is actually another
         catalogue_entry["data_partner_institution"] = "SNL"
         catalogue_entry["additional_bitmap_index"] = catalogue_entry["partner_bitmap_index"]
         catalogue_entry["partner_bitmap_index"] = BITMAP_KEYS.index("SNL")
